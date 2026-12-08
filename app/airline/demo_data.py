@@ -81,7 +81,9 @@ MOCK_ITINERARIES = {
 
 
 def apply_itinerary_defaults(ctx: AirlineAgentContext, scenario_key: str | None = None) -> None:
-    """Populate the context with a demo itinerary if missing."""
+    """
+    Populate the context with a demo itinerary if missing.
+    """
     target_key = scenario_key or ctx.scenario or "disrupted"
     data = MOCK_ITINERARIES.get(target_key) or next(iter(MOCK_ITINERARIES.values()))
     ctx.scenario = target_key
